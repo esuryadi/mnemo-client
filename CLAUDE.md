@@ -145,3 +145,7 @@ and forget it there: that hides a failed Central download.
 
 Token-by-token SSE chat (`chat/stream`), multipart ingest / OCR, and admin endpoints. (`init/stream` *is* used, by
 `INIT_SESSION`, but read to completion rather than streamed to the caller.)
+
+## Pull requests
+
+Claude opens PRs as the machine user `edsuryadi` with `esuryadi` as reviewer; Edward approves on GitHub, then Claude merges and deletes the branch. Before merging, an independent reviewer agent (a fresh, read-only Sonnet session that is not the authoring session; Opus for risky PRs: auth, tenant isolation or security, ingestion or storage format changes, billing or payments) reviews the PR and posts its verdict (APPROVE or REQUEST CHANGES, with findings) as a PR comment from the bot. Claude merges only when that APPROVE, Edward's approval and green CI are all there. Commits pushed after an approval need Edward's re-approval. GitHub does not enforce the reviewer step, so it relies on this rule. Edward's global `~/.claude/CLAUDE.md` has the full process.

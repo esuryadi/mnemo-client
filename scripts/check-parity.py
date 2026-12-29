@@ -73,6 +73,15 @@ for readme in ("java/README.md", "python/README.md", "typescript/README.md"):
             problems.append(f"{readme}: the sample for {example} is not a verbatim excerpt (first line: {want[0][:60]!r})")
 print("README samples checked")
 
+# 5. a hand-written CDN pin in a README or example must be the current version (EmbedSnippet renders the current one)
+PIN = re.compile(r"@panaxon/mnemo-client@(\d+\.\d+\.\d+)/embed")
+current = next(iter(set(versions.values()))) if len(set(versions.values())) == 1 else None
+for doc in ("README.md", "java/README.md", "python/README.md", "typescript/README.md", "typescript/examples/plain-html/index.html"):
+    for pinned in PIN.findall(read(doc)):
+        if current is not None and pinned != current:
+            problems.append(f"{doc}: the embed script is pinned to {pinned}, the current version is {current}")
+print("embed pins checked")
+
 if problems:
     print("PARITY FAILED:\n  " + "\n  ".join(problems))
     sys.exit(1)

@@ -62,6 +62,17 @@ describe("MnemoChatClient CHAT_STREAM", () => {
         expect(r.token).toBe("tok-1");
     });
 
+    it("sends the optional role and answerFromJobText when set, and omits them otherwise", async () => {
+        server.reply(200, "event: done\ndata: {}\n\n", "text/event-stream");
+        await collect(builder().role("user").answerFromJobText("job-7").build());
+        expect(JSON.parse(server.last().body)).toEqual({
+            tenantId: "acme", sessionId: "s1", message: "What did I eat?", role: "user", answerFromJobText: "job-7",
+        });
+        server.reply(200, "event: done\ndata: {}\n\n", "text/event-stream");
+        await collect(builder().build());
+        expect(JSON.parse(server.last().body)).toEqual({ tenantId: "acme", sessionId: "s1", message: "What did I eat?" });
+    });
+
     it("yields every event with its name and data", async () => {
         server.reply(200, "event: message\ndata: You\n\nevent: message\ndata:  had pasta.\n\n"
             + "event: session-name\ndata: {\"sessionName\":\"Meals\"}\n\nevent: done\ndata: {}\n\n", "text/event-stream");

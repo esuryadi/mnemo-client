@@ -103,7 +103,7 @@ export interface RagQueryResponse {
     tokenUsage?: TokenUsage | null;
     /**
      * Only on a not-found, when the server knows why: OUT_OF_SCOPE, NOT_IN_MEMORY, AMBIGUOUS_ENTITY, PARTIAL_MATCH,
-     * INDEX_NOT_READY, UNVERIFIED_ANSWER (STALE is reserved and never sent). A string, so a later code does not break an older client.
+     * INDEX_NOT_READY, UNVERIFIED_ANSWER, INCOMPLETE_DATA (STALE is reserved and never sent). A string, so a later code does not break an older client.
      */
     reason?: string | null;
     /** The one plain sentence for `reason` (also INCOMPLETE_DATA is a possible reason); present exactly when `reason` is. */

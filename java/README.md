@@ -104,6 +104,18 @@ new MnemoChatClient.Builder()
         .build().execute();
 ```
 
+### Streaming chat
+
+```java
+new MnemoChatClient.Builder()
+        .apiKey(key).tenantId("acme").sessionId("session-1").message("What did I eat?")
+        .operation(MnemoChatClient.Operation.CHAT_STREAM)
+        .onEvent(event -> System.out.println(event.event() + ": " + event.data()))
+        .build().execute();
+```
+
+`CHAT_STREAM` sends the message and hands over each server-sent event as it arrives. Text comes in unnamed `message` events (`event` is `message` when the server gave no name); `session-name`, `attachment` and `timing` events carry JSON, and an `error` event carries `{"error": ...}`. The session must be initialized first (`INIT_SESSION`). Two optional parameters: `role(...)` (the sender's role) and `answerFromJobText(...)` (the id of an ingest job whose extracted text the answer is based on). `onEvent` runs on the calling thread and `execute()` returns `null` when the stream ends.
+
 ### MnemoRAG
 
 ```java
@@ -157,7 +169,7 @@ public String chat() throws MnemoClientException {
 That produces:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@panaxon/mnemo-client@1.2.0/embed/mnemo-chat.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/@panaxon/mnemo-client@2.0.0/embed/mnemo-chat.js" async></script>
 <mnemo-chat token-url="/mnemo/embed-token" width="50%" height="600"></mnemo-chat>
 ```
 

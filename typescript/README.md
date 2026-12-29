@@ -130,6 +130,20 @@ await new MnemoChatClient.Builder()
     .build().execute();
 ```
 
+### Streaming chat
+
+```ts
+const events = await new MnemoChatClient.Builder()
+    .apiKey(key).tenantId("acme").sessionId("session-1").message("What did I eat?")
+    .operation(MnemoChatClient.Operation.CHAT_STREAM)
+    .build().execute<AsyncIterable<StreamEvent>>();
+for await (const event of events) {
+    console.log(event.event, event.data);
+}
+```
+
+`CHAT_STREAM` sends the message and hands over each server-sent event as it arrives. Text comes in unnamed `message` events (`event` is `message` when the server gave no name); `session-name`, `attachment` and `timing` events carry JSON, and an `error` event carries `{"error": ...}`. The session must be initialized first (`INIT_SESSION`). Two optional parameters: `role(...)` (the sender's role) and `answerFromJobText(...)` (the id of an ingest job whose extracted text the answer is based on).
+
 ### MnemoRAG
 
 ```ts
@@ -206,7 +220,7 @@ export function createApp(config: ExampleConfig): Express {
 
 <!-- example: typescript/examples/plain-html/index.html -->
 ```html
-  <script src="https://cdn.jsdelivr.net/npm/@panaxon/mnemo-client@1.2.0/embed/mnemo-chat.js" async></script>
+  <script src="https://cdn.jsdelivr.net/npm/@panaxon/mnemo-client@2.0.0/embed/mnemo-chat.js" async></script>
   <mnemo-chat token-url="/mnemo/embed-token" width="50%" height="600"></mnemo-chat>
 ```
 
@@ -282,8 +296,6 @@ The other codes are:
 
 This client does not cover:
 
-- Token-by-token streaming chat (`chat/stream`). `INIT_SESSION` does use the init event stream, but reads it to the
-  end and returns the result.
 - File ingest and OCR uploads.
 - Configuration and governance, which are managed in Dorothy: account and user management, API token management,
   billing, account settings, knowledge sharing (the memory network) and MnemoRAG configuration. Version 2.0.0

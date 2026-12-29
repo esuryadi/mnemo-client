@@ -57,7 +57,7 @@ language's README.
 Since 1.2.0 a chat can live in your own page: one script tag and one element, in any stack.
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@panaxon/mnemo-client@1.2.0/embed/mnemo-chat.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/@panaxon/mnemo-client@2.0.0/embed/mnemo-chat.js" async></script>
 <mnemo-chat token-url="/mnemo/embed-token" width="50%" height="600"></mnemo-chat>
 ```
 
@@ -67,7 +67,7 @@ The component (`<mnemo-chat>`, one file, no dependencies, bundled in all three p
 - [TypeScript](typescript/README.md#embed-a-chat-in-your-web-app)
 - [Python](python/README.md#embed-a-chat-in-your-web-app)
 
-Needs client 1.2.0 and a MNEMO backend with embed tokens (live since 2026-11-14).
+Needs client 1.2.0 or later and a MNEMO backend with embed tokens (live since 2026-11-14).
 
 ## Authentication
 

@@ -214,6 +214,19 @@ class MnemoChatClientTest {
         assertEquals("UP", health.get("status"));
     }
 
+    @Test
+    void usesTheDocumentedTokenHeader() {
+        assertEquals("X-Mnemo-Api-Token", AbstractMnemoClient.TOKEN_HEADER);
+    }
+
+    @Test
+    void aTrailingSlashOnTheBaseUrlIsTolerated() throws Exception {
+        server.reply(200, "{\"status\":\"UP\"}");
+        new MnemoChatClient.Builder().apiKey("k").baseUrl(server.url() + "/")
+                .operation(MnemoChatClient.Operation.HEALTH).build().execute();
+        assertEquals("/mnemo/health", server.last().path());
+    }
+
     private static final String INIT_STREAM = "\n\n"
             + "event: init-stage\ndata: {\"stage\":\"load-subjects\",\"status\":\"start\",\"elapsedMs\":0,\"message\":\"Loading\"}\n\n"
             + "event: init-stage\ndata: {\"stage\":\"load-subjects\",\"status\":\"finish\",\"elapsedMs\":42,\"message\":\"Loaded 2\"}\n\n"

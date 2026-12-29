@@ -113,6 +113,8 @@ export namespace MnemoChatClient {
         /** @internal */ _size?: number;
         /** @internal */ _before?: number;
         /** @internal */ _permanent = false;
+        /** @internal */ _role?: string;
+        /** @internal */ _answerFromJobText?: string;
 
         operation(operation: Operation): this {
             this._operation = operation;
@@ -172,6 +174,18 @@ export namespace MnemoChatClient {
         /** For {@code CLOSE_SESSION}: delete the session permanently instead of just closing it. */
         permanent(permanent: boolean): this {
             this._permanent = permanent;
+            return this;
+        }
+
+        /** Sets the role of the sender, an optional field of {@code CHAT_STREAM}. */
+        role(role: string): this {
+            this._role = role;
+            return this;
+        }
+
+        /** Sets the id of an ingest job whose extracted text the answer is based on ({@code CHAT_STREAM}). */
+        answerFromJobText(jobId: string): this {
+            this._answerFromJobText = jobId;
             return this;
         }
 

@@ -109,6 +109,8 @@ export class MnemoChatClientImpl extends AbstractMnemoClient implements MnemoCha
                 tenantId: require(this.tenantId(), "tenantId"),
                 sessionId: require(this.builder._sessionId, "sessionId"),
                 message: require(this.builder._message, "message"),
+                role: this.builder._role,
+                answerFromJobText: this.builder._answerFromJobText,
             }));
     }
 

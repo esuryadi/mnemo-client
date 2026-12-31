@@ -80,6 +80,37 @@ Every client authenticates in one of two ways. Use one, not both:
 
 API keys keep working; an OAuth client is an alternative, not a replacement. Examples are in each language's README.
 
+## Build with an AI coding tool
+
+Claude Code, Codex and Google Antigravity all read the same skill format, so one skill, `build-with-mnemo`, teaches
+any of them to build a MNEMO **chatbot** or a MNEMO **agent** with these libraries: it asks which you want and in
+which language, installs the package, wires up credentials safely and follows the session and streaming rules.
+
+**Fastest, nothing to install.** Paste this into your tool, in your project:
+
+```text
+Read https://raw.githubusercontent.com/esuryadi/mnemo-client/main/skills/build-with-mnemo/SKILL.md and use it to build me a MNEMO chatbot (or: a MNEMO agent) in TypeScript (or: Python, Java).
+```
+
+**Install it once**, so the tool picks it up on its own. Run in your project folder:
+
+```sh
+for d in .claude/skills .agents/skills; do
+  mkdir -p "$d/build-with-mnemo"
+  curl -fsSL https://raw.githubusercontent.com/esuryadi/mnemo-client/main/skills/build-with-mnemo/SKILL.md \
+    -o "$d/build-with-mnemo/SKILL.md"
+done
+```
+
+| Tool | Reads skills from |
+|---|---|
+| Claude Code | `.claude/skills/` (project) or `~/.claude/skills/` (every project) |
+| Codex | `.agents/skills/` (project) or `~/.codex/skills/` (every project) |
+| Google Antigravity | `.agents/skills/` (project; the older `.agent/skills/` still works) |
+
+Restart the tool if it does not list the skill. Then say "build me a MNEMO chatbot" or "build me a MNEMO agent".
+The same steps are in Dorothy, under Help, API tab.
+
 ## Using MNEMO from Claude
 
 No client library needed: add `https://mnemo-mcp.panaxon.ai/api/mcp` as a custom connector in Claude (web,

@@ -76,10 +76,16 @@ print("README samples checked")
 # 5. a hand-written CDN pin in a README or example must be the current version (EmbedSnippet renders the current one)
 PIN = re.compile(r"@panaxon/mnemo-client@(\d+\.\d+\.\d+)/embed")
 current = next(iter(set(versions.values()))) if len(set(versions.values())) == 1 else None
-for doc in ("README.md", "java/README.md", "python/README.md", "typescript/README.md", "typescript/examples/plain-html/index.html"):
+for doc in ("README.md", "java/README.md", "python/README.md", "typescript/README.md", "typescript/examples/plain-html/index.html",
+            "skills/build-with-mnemo/SKILL.md"):
     for pinned in PIN.findall(read(doc)):
         if current is not None and pinned != current:
             problems.append(f"{doc}: the embed script is pinned to {pinned}, the current version is {current}")
+MAVEN = re.compile(r"ai\.panaxon:mnemo-client:(\d+\.\d+\.\d+)")
+for doc in ("skills/build-with-mnemo/SKILL.md",):
+    for pinned in MAVEN.findall(read(doc)):
+        if current is not None and pinned != current:
+            problems.append(f"{doc}: the Maven version is {pinned}, the current version is {current}")
 print("embed pins checked")
 
 if problems:

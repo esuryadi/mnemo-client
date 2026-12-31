@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Docs:** a `build-with-mnemo` skill (`skills/build-with-mnemo/SKILL.md`) that teaches Claude Code, Codex and Google Antigravity to build a MNEMO chatbot or agent with these libraries, with install steps in the README. `scripts/check-parity.py` keeps its version pins current.
 - **TypeScript:** `MnemoChatClient.Builder` gains `role(...)` and `answerFromJobText(...)` for `CHAT_STREAM`, which Java and Python already had; the request body now carries them when set. The bundled `mnemo-chat.js` is rebuilt (the same file in all three packages).
 - **Docs:** the embed snippets in the READMEs and the plain-HTML example pin `@2.0.0` instead of `@1.2.0`; the TypeScript and Python READMEs no longer claim that streaming chat is not supported; each README has a streaming chat section; the TypeScript model comment lists the `INCOMPLETE_DATA` reason like Java and Python.
 - **Tests:** Java gains the trailing-slash and token-header tests TypeScript and Python already had.

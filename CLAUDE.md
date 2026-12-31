@@ -76,6 +76,15 @@ Described in Java terms (`switch`, package-private, records); `typescript/CLAUDE
 - Release checklist: all three suites, `python3 scripts/check-parity.py`, each publish workflow with `dry_run` first, then real runs only after the backend is live and its canary green; afterwards run each `smoke-test/verify-*` with
   `EXPECTED_EMBED_SHA256=<hash of typescript/embed/mnemo-chat.js>` so the registry artifact is checked against the file you built.
 
+## The AI coding tool skill
+
+`skills/build-with-mnemo/SKILL.md` is one skill in the standard `SKILL.md` format that Claude Code, Codex and Google
+Antigravity all read (`.claude/skills`, `.agents/skills`). It is also fetched by URL from `main` (README, "Build with an
+AI coding tool", and Dorothy's Help, API tab), so what is on `main` is what customers get. Keep its snippets in parity
+with the READMEs. It pins the embed script and the Maven coordinate to the current version, and
+`scripts/check-parity.py` fails when they are stale, so a version bump updates it too. Dorothy's Help text repeats the
+install commands; change both together.
+
 ## Conventions
 
 - Every source file starts with the Apache 2.0 header — copy it from `MnemoClient.java` / `MnemoClient.ts` /
